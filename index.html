@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="atm-box">
+
+    <h1>ATM Machine</h1>
+
+    <!-- Login Page -->
+    <div id="loginBox">
+
+        <input id="pin" type="password" placeholder="Enter PIN">
+
+        <div class="keypad">
+
+            <button onclick="addNumber(1)">1</button>
+            <button onclick="addNumber(2)">2</button>
+            <button onclick="addNumber(3)">3</button>
+
+            <button onclick="addNumber(4)">4</button>
+            <button onclick="addNumber(5)">5</button>
+            <button onclick="addNumber(6)">6</button>
+
+            <button onclick="addNumber(7)">7</button>
+            <button onclick="addNumber(8)">8</button>
+            <button onclick="addNumber(9)">9</button>
+
+            <button onclick="clearPin()">C</button>
+            <button onclick="addNumber(0)">0</button>
+            <button onclick="login()">Login</button>
+
+        </div>
+
+    </div>
+
+    <!-- ATM Features -->
+    <div id="atmFeatures" style="display:none;">
+
+        <div class="actions">
+
+            <div class="card">
+                <img src="./icon-check-balance.jpg" width="50" height="50">
+                <button onclick="checkBalance()">Check Balance</button>
+            </div>
+
+            <div class="card">
+                <img src="./deposit-image.jpg" width="50" height="50">
+                <button onclick="deposit()">Deposit</button>
+            </div>
+
+            <div class="card">
+                <img src="./withdraw-image.webp" width="50" height="50">
+                <button onclick="withdraw()">Withdraw</button>
+            </div>
+
+            <div class="card">
+                <img src="./money-transfer.webp" width="50" height="50">
+                <button onclick="transferCash()">Transfer</button>
+            </div>
+
+        </div>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <!-- Deposit Page -->
+     <div id="depositBox" style="display: none;">
+
+         <h2>Deposit Cash</h2>
+         <input id="depositAmount" type="text" readonly placeholder="Enter Amount">
+
+         
+        <div class="keypad">
+
+            <button onclick="addDepositNumber(1)">1</button>
+            <button onclick="addDepositNumber(2)">2</button>
+            <button onclick="addDepositNumber(3)">3</button>
+
+            <button onclick="addDepositNumber(4)">4</button>
+            <button onclick="addDepositNumber(5)">5</button>
+            <button onclick="addDepositNumber(6)">6</button>
+
+            <button onclick="addDepositNumber(7)">7</button>
+            <button onclick="addDepositNumber(8)">8</button>
+            <button onclick="addDepositNumber(9)">9</button>
+
+            <button onclick="clearDeposit()">C</button>
+            <button onclick="addDepositNumber(0)">0</button>
+            <button onclick="submitDeposit()">OK</button>
+
+        </div>
+
+        <button onclick="backToMenu()">Back</button>
+
+     </div>
+
+
+    <!-- Withdraw Page -->
+    <div id="withdrawBox" style="display:none;">
+
+        <h2>Withdraw Cash</h2>
+
+        <input
+            id="withdrawAmount"
+            type="text"
+            readonly
+            placeholder="Enter Amount">
+
+        <div class="keypad">
+
+            <button onclick="addWithdrawNumber(1)">1</button>
+            <button onclick="addWithdrawNumber(2)">2</button>
+            <button onclick="addWithdrawNumber(3)">3</button>
+
+            <button onclick="addWithdrawNumber(4)">4</button>
+            <button onclick="addWithdrawNumber(5)">5</button>
+            <button onclick="addWithdrawNumber(6)">6</button>
+
+            <button onclick="addWithdrawNumber(7)">7</button>
+            <button onclick="addWithdrawNumber(8)">8</button>
+            <button onclick="addWithdrawNumber(9)">9</button>
+
+            <button onclick="clearWithdraw()">C</button>
+            <button onclick="addWithdrawNumber(0)">0</button>
+            <button onclick="submitWithdraw()">OK</button>
+
+        </div>
+
+        <button onclick="backToMenu()">Back</button>
+
+    </div>
+
+    
+
+    <!-- Transfer Page -->
+<div id="transferBox" style="display:none;">
+
+    <h2>Transfer Cash</h2>
+
+    <input 
+        id="transferAmount"
+        type="text"
+        readonly
+        placeholder="Enter Amount"
+    >
+
+    <div class="keypad">
+
+        <button onclick="addTransferNumber(1)">1</button>
+        <button onclick="addTransferNumber(2)">2</button>
+        <button onclick="addTransferNumber(3)">3</button>
+
+        <button onclick="addTransferNumber(4)">4</button>
+        <button onclick="addTransferNumber(5)">5</button>
+        <button onclick="addTransferNumber(6)">6</button>
+
+        <button onclick="addTransferNumber(7)">7</button>
+        <button onclick="addTransferNumber(8)">8</button>
+        <button onclick="addTransferNumber(9)">9</button>
+
+        <button onclick="clearTransfer()">C</button>
+        <button onclick="addTransferNumber(0)">0</button>
+        <button onclick="submitTransfer()">OK</button>
+
+    </div>
+
+    <button onclick="backToMenu()">Back</button>
+
+</div>
+
+
+<!-- Balance Page -->
+<div id="balanceBox" style="display:none; text-align:center;">
+
+    <h2>Your Account Balance</h2>
+
+    <h1 id="balanceText">0</h1>
+
+    <button onclick="backToMenu()">Back</button>
+
+</div>
+
+    <p id="msg"></p>
+
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
