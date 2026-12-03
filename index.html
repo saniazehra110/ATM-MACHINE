@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <title>ATM Machine</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="atm-box">
+        <header class="atm-header">
+            <div class="brand-mark" aria-hidden="true">ATM</div>
+            <div>
+                <p class="eyebrow">SECURE SELF-SERVICE</p>
+                <h1>ATM Machine</h1>
+            </div>
+        </header>
+
+        <section class="screen" aria-label="ATM screen">
+            <div id="loginBox">
+                <p class="screen-label">Welcome</p>
+                <h2>Enter your PIN</h2>
+                <p class="screen-hint">Use your 5-digit PIN to access your account.</p>
+                <form id="loginForm">
+                    <label class="sr-only" for="pin">5-digit PIN</label>
+                    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password"
+                           placeholder="Enter PIN" maxlength="5" aria-describedby="msg" required>
+                    <button class="primary-button" type="submit">Log in</button>
+                </form>
+            </div>
+
+            <section id="atmFeatures" hidden aria-label="Account options">
+                <p class="screen-label">Account overview</p>
+                <h2 id="balanceDisplay">Your account is ready</h2>
+                <p class="screen-hint">Choose a service below to continue.</p>
+                <div class="actions">
+                    <button class="action-card" type="button" data-action="balance">
+                        <img src="./icon-check-balance.jpg" alt="">
+                        <span>Check balance</span>
+                    </button>
+                    <button class="action-card" type="button" data-action="deposit">
+                        <img src="./deposit-image.jpg" alt="">
+                        <span>Deposit</span>
+                    </button>
+                    <button class="action-card" type="button" data-action="withdraw">
+                        <img src="./withdraw-image.webp" alt="">
+                        <span>Withdraw</span>
+                    </button>
+                    <button class="action-card" type="button" data-action="transfer">
+                        <img src="./money-transfer.webp" alt="">
+                        <span>Transfer</span>
+                    </button>
+                    <button class="action-card statement-card" type="button" data-action="history">
+                        <span class="statement-icon" aria-hidden="true">↗</span>
+                        <span>Mini statement</span>
+                    </button>
+                </div>
+                <button id="logoutButton" class="text-button" type="button">Log out</button>
+            </section>
+
+            <section id="operationBox" class="operation-box" hidden aria-label="Transaction">
+                <p class="screen-label" id="operationLabel">Transaction</p>
+                <h2 id="operationTitle"></h2>
+                <p class="screen-hint" id="operationHint"></p>
+                <form id="transactionForm" novalidate>
+                    <label class="sr-only" for="amount">Amount</label>
+                    <div class="amount-field">
+                        <span aria-hidden="true">$</span>
+                        <input id="amount" type="number" inputmode="decimal" min="0.01"
+                               step="0.01" placeholder="0.00" autocomplete="off" required>
+                    </div>
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">Confirm</button>
+                        <button id="cancelButton" class="secondary-button" type="button">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="historyBox" class="history-box" hidden aria-label="Mini statement">
+                <p class="screen-label">Recent activity</p>
+                <h2>Mini statement</h2>
+                <ul id="transactionList" class="transaction-list"></ul>
+                <button id="historyBackButton" class="secondary-button" type="button">Back</button>
+            </section>
+
+            <p id="msg" class="message" role="status" aria-live="polite"></p>
+        </section>
+        <footer class="atm-footer">Your account information stays on this device.</footer>
+    </main>
+    <script src="./index.js"></script>
+</body>
+</html>
